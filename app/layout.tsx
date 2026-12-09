@@ -16,7 +16,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="vi" className="h-full antialiased">
       <body className="min-h-full">
         <TooltipProvider>{children}</TooltipProvider>
-        <Toaster theme="light" position="top-center" richColors={false} />
+        <Toaster theme="light" position="top-center" richColors />
       </body>
     </html>
   );
