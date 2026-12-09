@@ -13,8 +13,7 @@
     {
       "binding": "DB",
       "database_name": "tn-giftbox",
-      // Replace with the id printed by `npx wrangler d1 create tn-giftbox`
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "b01179bd-9274-4815-bcfc-e9047c7b6f06",
       "migrations_dir": "drizzle"
     }
   ],
