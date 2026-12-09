@@ -12,6 +12,7 @@ import type { AgentUIMessage } from "@/lib/agent/tools";
 import { uploadImage } from "@/lib/upload";
 import { cn } from "@/lib/utils";
 import { ConfirmButton } from "@/components/confirm-button";
+import { ProviderItems } from "@/components/provider-select";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -277,8 +278,7 @@ function ChatSession({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="claude">Claude</SelectItem>
-              <SelectItem value="gemini">Gemini</SelectItem>
+              <ProviderItems />
             </SelectContent>
           </Select>
           <Select value={effort} onValueChange={(v) => setEffort(v as AgentEffort)}>

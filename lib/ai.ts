@@ -61,7 +61,7 @@ export function parseJson<T>(text: string): T {
 export type InlineImage = { mimeType: string; data: string }; // base64
 
 export async function generateImage(prompt: string, refs: InlineImage[]): Promise<InlineImage> {
-  const parts = await gemini(process.env.GEMINI_IMAGE_MODEL || "gemini-3.1-flash-image-preview", {
+  const parts = await gemini(process.env.GEMINI_IMAGE_MODEL || "gemini-3.1-flash-image", {
     contents: [{ role: "user", parts: [{ text: prompt }, ...refs.map((inlineData) => ({ inlineData }))] }],
     generationConfig: { responseModalities: ["TEXT", "IMAGE"], imageConfig: { aspectRatio: "9:16" } },
   });
