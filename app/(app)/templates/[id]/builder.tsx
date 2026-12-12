@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandGroup,
@@ -318,38 +319,40 @@ export function Builder({
       </div>
 
       <CommandDialog open={pickerOpen} onOpenChange={setPickerOpen} title="Chọn món" description="Chọn món từ Bảng giá chợ">
-        <CommandInput placeholder="Tìm món…" />
-        <CommandList className="max-h-[60svh]">
-          <CommandEmpty>Không tìm thấy món.</CommandEmpty>
-          {[...categories, { id: null, name: "Khác (không có nhóm)" }].map((c) => {
-            const list = items.filter((i) => i.categoryId === c.id);
-            if (!list.length) return null;
-            return (
-              <CommandGroup key={c.id ?? "none"} heading={c.name}>
-                {list.map((i) => (
-                  <CommandItem
-                    key={i.id}
-                    value={`${i.id} ${i.name}`}
-                    keywords={[plain(i.name), plain(i.spec)]}
-                    disabled={i.outOfStock}
-                    onSelect={() => run(() => addLine(t.id, i.id), { success: `Đã thêm ${i.name}` })}
-                  >
-                    {i.imageKey ? (
-                      <img src={imgUrl(i.imageKey)!} alt="" loading="lazy" className="size-8 rounded object-cover" />
-                    ) : (
-                      <ImageIcon />
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate">{i.name}</div>
-                      <div className="truncate text-xs text-muted-foreground">{i.spec}</div>
-                    </div>
-                    {i.outOfStock ? <Badge variant="destructive">Hết hàng</Badge> : <span className="text-xs font-medium">{vnd(i.price)}</span>}
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            );
-          })}
-        </CommandList>
+        <Command>
+          <CommandInput placeholder="Tìm món…" />
+          <CommandList className="max-h-[60svh]">
+            <CommandEmpty>Không tìm thấy món.</CommandEmpty>
+            {[...categories, { id: null, name: "Khác (không có nhóm)" }].map((c) => {
+              const list = items.filter((i) => i.categoryId === c.id);
+              if (!list.length) return null;
+              return (
+                <CommandGroup key={c.id ?? "none"} heading={c.name}>
+                  {list.map((i) => (
+                    <CommandItem
+                      key={i.id}
+                      value={`${i.id} ${i.name}`}
+                      keywords={[plain(i.name), plain(i.spec)]}
+                      disabled={i.outOfStock}
+                      onSelect={() => run(() => addLine(t.id, i.id), { success: `Đã thêm ${i.name}` })}
+                    >
+                      {i.imageKey ? (
+                        <img src={imgUrl(i.imageKey)!} alt="" loading="lazy" className="size-8 rounded object-cover" />
+                      ) : (
+                        <ImageIcon />
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate">{i.name}</div>
+                        <div className="truncate text-xs text-muted-foreground">{i.spec}</div>
+                      </div>
+                      {i.outOfStock ? <Badge variant="destructive">Hết hàng</Badge> : <span className="text-xs font-medium">{vnd(i.price)}</span>}
+                    </CommandItem>
+                  ))}
+                </CommandGroup>
+              );
+            })}
+          </CommandList>
+        </Command>
       </CommandDialog>
 
       <InvoiceDialog
